@@ -5,7 +5,170 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoWaste Store - Sustainable Living</title>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <style>
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-fadeInDown {
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .animate-bounce-custom {
+            animation: bounce 2s infinite;
+        }
+
+        .animate-pulse-custom {
+            animation: pulse 2s infinite;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        /* Delay animations for staggered effect */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hover animations */
+        .product-card:hover {
+            transform: translateY(-8px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .faq-item {
+            transition: all 0.3s ease-out;
+        }
+
+        .faq-item.active {
+            background-color: #f0fdf4;
+        }
+
+        /* Button animations */
+        button {
+            transition: all 0.3s ease-in-out;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0px);
+        }
+
+        /* Cart counter animation */
+        @keyframes cartPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .cart-count-animate {
+            animation: cartPulse 0.3s ease-out;
+        }
+    </style>
 <body class="bg-green-50">
     <!-- Navigation -->
     <nav class="bg-white shadow border-b-4 border-green-600">
@@ -25,9 +188,9 @@
     <!-- Hero Section -->
     <div class="bg-gradient-to-r from-green-500 to-green-600 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <h2 class="text-4xl font-bold mb-4">Welcome to EcoWaste Store</h2>
-            <p class="text-lg mb-8">Premium sustainable products for a better planet 🌱</p>
-            <button class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-50">Shop Now</button>
+            <h2 class="text-4xl font-bold mb-4 animate-fadeInDown">Welcome to EcoWaste Store</h2>
+            <p class="text-lg mb-8 animate-fadeInUp delay-1">Premium sustainable products for a better planet 🌱</p>
+            <button class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-50 animate-scaleIn delay-2">Shop Now</button>
         </div>
     </div>
 
@@ -37,7 +200,7 @@
         <p class="text-gray-600 mb-8">Sustainable choices for sustainable living</p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Product Card -->
-            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer" onclick="goToProduct('bamboo-utensils')">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer product-card animate-fadeInUp delay-1" onclick="goToProduct('bamboo-utensils')">
                 <img src="assets/Bamboo Utensils.jpg" alt="Bamboo Utensils" class="w-full h-48 object-cover rounded-t-lg">
                 <div class="p-4">
                     <h4 class="font-semibold text-lg mb-2">♻️ Bamboo Utensils</h4>
@@ -49,7 +212,7 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer" onclick="goToProduct('organic-cotton-bag')">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer product-card animate-fadeInUp delay-2" onclick="goToProduct('organic-cotton-bag')">
                 <img src="assets/Organic Cotton Bag.jpg" alt="Organic Cotton Bag" class="w-full h-48 object-cover rounded-t-lg">
                 <div class="p-4">
                     <h4 class="font-semibold text-lg mb-2">🌾 Organic Cotton Bag</h4>
@@ -61,7 +224,7 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer" onclick="goToProduct('recycled-water-bottle')">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer product-card animate-fadeInUp delay-3" onclick="goToProduct('recycled-water-bottle')">
                 <img src="assets/Recycled Water Bottle.jpg" alt="Recycled Water Bottle" class="w-full h-48 object-cover rounded-t-lg">
                 <div class="p-4">
                     <h4 class="font-semibold text-lg mb-2">🚴 Recycled Water Bottle</h4>
@@ -73,7 +236,7 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer" onclick="goToProduct('compostable-straws')">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition border-t-4 border-green-500 cursor-pointer product-card animate-fadeInUp delay-4" onclick="goToProduct('compostable-straws')">
                 <img src="assets/Compostable Straws.jpg" alt="Compostable Straws" class="w-full h-48 object-cover rounded-t-lg">
                 <div class="p-4">
                     <h4 class="font-semibold text-lg mb-2">🌿 Compostable Straws</h4>
@@ -95,37 +258,37 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- FAQ Item 1 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-1 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">🌱 Are your products truly eco-friendly?</h4>
                     <p class="text-gray-600 hidden-content">Yes! All our products are made from sustainable, biodegradable, or recycled materials. We partner with certified eco-conscious manufacturers and ensure minimal environmental impact throughout the supply chain.</p>
                 </div>
 
                 <!-- FAQ Item 2 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-2 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">📦 How is shipping handled?</h4>
                     <p class="text-gray-600 hidden-content">We offer standard, express, and overnight shipping. All packages are shipped in carbon-neutral, eco-friendly packaging. Standard shipping is free for orders over $50!</p>
                 </div>
 
                 <!-- FAQ Item 3 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-3 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">♻️ What's your return policy?</h4>
                     <p class="text-gray-600 hidden-content">We offer a 30-day money-back guarantee! If you're not satisfied with your purchase, simply return it within 30 days for a full refund. Return shipping is covered on defective items.</p>
                 </div>
 
                 <!-- FAQ Item 4 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-4 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">💳 What payment methods do you accept?</h4>
                     <p class="text-gray-600 hidden-content">We accept all major credit cards (Visa, Mastercard, American Express) and digital payment methods. All transactions are secure and encrypted.</p>
                 </div>
 
                 <!-- FAQ Item 5 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-1 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">🌍 Do you ship internationally?</h4>
                     <p class="text-gray-600 hidden-content">Yes! We ship to over 100 countries worldwide. Shipping costs and delivery times vary by location. International orders may be subject to customs duties and taxes.</p>
                 </div>
 
                 <!-- FAQ Item 6 -->
-                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition cursor-pointer" onclick="toggleFAQ(this)">
+                <div class="border border-gray-300 rounded-lg p-6 hover:shadow-lg transition faq-item animate-fadeInUp delay-2 cursor-pointer" onclick="toggleFAQ(this)">
                     <h4 class="font-bold text-lg text-green-800 mb-2">🔒 Is my personal information safe?</h4>
                     <p class="text-gray-600 hidden-content">Absolutely! We use industry-standard SSL encryption to protect your personal and payment information. We never share your data with third parties without consent.</p>
                 </div>
@@ -232,14 +395,53 @@
         function toggleFAQ(element) {
             const content = element.querySelector('.hidden-content');
             content.classList.toggle('hidden');
-            element.classList.toggle('bg-green-50');
+            element.classList.toggle('active');
+            element.classList.toggle('animate-scaleIn');
+        }
+
+        // Animate cart count when updated
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (count > 0) {
+                cartCount.textContent = count;
+                cartCount.classList.remove('hidden');
+                cartCount.classList.add('cart-count-animate');
+                setTimeout(() => cartCount.classList.remove('cart-count-animate'), 300);
+            } else {
+                cartCount.classList.add('hidden');
+            }
+        }
+
+        function addToCart(name, price, image, description) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    description: description,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`✅ ${name} added to cart!`);
+        }
+
+        function goToProduct(productId) {
+            window.location.href = `product-detail.html?id=${productId}`;
         }
 
         // Contact form submission
         document.addEventListener('DOMContentLoaded', () => {
             updateCartCount();
-            
-            const contactForm = document.getElementById('contactForm');
             if (contactForm) {
                 contactForm.addEventListener('submit', (e) => {
                     e.preventDefault();

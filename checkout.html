@@ -5,7 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - EcoWaste Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        input, select, textarea {
+            transition: all 0.3s ease-in-out;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            transform: translateX(2px);
+        }
+
+        button {
+            transition: all 0.3s ease-in-out;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0px);
+        }
+
+        .form-section {
+            transition: all 0.3s ease-out;
+        }
+
+        .form-section:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 <body class="bg-green-50">
     <!-- Navigation -->
     <nav class="bg-white shadow border-b-4 border-green-600">
@@ -55,7 +132,7 @@
             <!-- Checkout Details -->
             <div class="lg:col-span-2 space-y-8">
                 <!-- Shipping Information -->
-                <div class="bg-white rounded-lg shadow p-6">
+                <div class="bg-white rounded-lg shadow p-6 form-section animate-slideInLeft delay-1">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Shipping Information</h3>
                     <form id="shippingForm" class="space-y-4">
                         <div class="grid grid-cols-2 gap-4">
@@ -112,7 +189,7 @@
                 </div>
 
                 <!-- Shipping Method -->
-                <div class="bg-white rounded-lg shadow p-6">
+                <div class="bg-white rounded-lg shadow p-6 form-section animate-slideInLeft delay-2">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Shipping Method</h3>
                     <div class="space-y-4">
                         <label class="flex items-center p-4 border-2 border-green-600 rounded-lg cursor-pointer">
@@ -145,7 +222,7 @@
                 </div>
 
                 <!-- Billing Address -->
-                <div class="bg-white rounded-lg shadow p-6">
+                <div class="bg-white rounded-lg shadow p-6 form-section animate-slideInLeft delay-3">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Billing Address</h3>
                     <label class="flex items-center mb-6">
                         <input type="checkbox" id="sameAddress" checked class="w-4 h-4 text-green-600">
@@ -161,7 +238,7 @@
                 </div>
 
                 <!-- Payment Information -->
-                <div class="bg-white rounded-lg shadow p-6">
+                <div class="bg-white rounded-lg shadow p-6 form-section animate-slideInLeft delay-1">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Payment Information</h3>
                     <form id="paymentForm" class="space-y-4">
                         <div>
@@ -188,7 +265,7 @@
                 </div>
 
                 <!-- Order Notes -->
-                <div class="bg-white rounded-lg shadow p-6">
+                <div class="bg-white rounded-lg shadow p-6 form-section animate-slideInLeft delay-2">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Order Notes</h3>
                     <textarea id="orderNotes" placeholder="Add any special instructions for your order..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" rows="4"></textarea>
                 </div>
@@ -196,7 +273,7 @@
 
             <!-- Order Summary -->
             <div class="lg:col-span-1">
-                <div class="bg-white rounded-lg shadow p-6 h-fit sticky top-20">
+                <div class="bg-white rounded-lg shadow p-6 h-fit sticky top-20 animate-slideInRight delay-2">
                     <h3 class="text-2xl font-bold text-green-800 mb-6">Order Summary</h3>
                     
                     <!-- Order Items -->

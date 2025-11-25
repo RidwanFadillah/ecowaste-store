@@ -5,7 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Detail - EcoWaste Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        button {
+            transition: all 0.3s ease-in-out;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0px);
+        }
+
+        .spec-row {
+            transition: all 0.3s ease-out;
+        }
+
+        .spec-row:hover {
+            background-color: #f0fdf4;
+        }
+
+        .eco-benefit {
+            transition: all 0.3s ease-out;
+        }
+
+        .eco-benefit:hover {
+            transform: translateX(4px);
+        }
+    </style>
 <body class="bg-green-50">
     <!-- Navigation -->
     <nav class="bg-white shadow border-b-4 border-green-600">
@@ -24,18 +116,18 @@
 
     <!-- Product Detail Section -->
     <div class="max-w-7xl mx-auto px-4 py-16">
-        <a href="index.html" class="text-green-600 hover:text-green-800 font-semibold mb-6 inline-block">← Back to Products</a>
+        <a href="index.html" class="text-green-600 hover:text-green-800 font-semibold mb-6 inline-block animate-fadeInUp">← Back to Products</a>
         
-        <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="bg-white rounded-lg shadow-lg p-8 animate-scaleIn">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Product Image -->
-                <div class="flex items-center justify-center">
+                <div class="flex items-center justify-center animate-slideInLeft delay-1">
                     <img id="productImage" src="" alt="Product" class="w-full max-w-md h-auto rounded-lg shadow">
                 </div>
 
                 <!-- Product Info -->
-                <div>
-                    <h1 id="productName" class="text-4xl font-bold text-green-800 mb-4"></h1>
+                <div class="animate-slideInRight delay-1">
+                    <h1 id="productName" class="text-4xl font-bold text-green-800 mb-4 animate-fadeInUp delay-2"></h1>
                     <div class="flex items-center gap-4 mb-6">
                         <div class="flex text-yellow-400">
                             <span>★★★★★</span>
@@ -289,12 +381,12 @@
 
             // Populate eco benefits
             const ecoBenefits = document.getElementById('ecoBenefits');
-            ecoBenefits.innerHTML = product.ecoBenefits.map(benefit => `<li>✓ ${benefit}</li>`).join('');
+            ecoBenefits.innerHTML = product.ecoBenefits.map((benefit, index) => `<li class="eco-benefit animate-fadeInUp" style="animation-delay: ${index * 0.1}s">✓ ${benefit}</li>`).join('');
 
             // Populate specifications
             const specs = document.getElementById('specifications');
-            specs.innerHTML = product.specifications.map(spec => `
-                <tr class="border-b">
+            specs.innerHTML = product.specifications.map((spec, index) => `
+                <tr class="border-b spec-row" style="animation: fadeInUp 0.6s ease-out ${index * 0.1}s backwards;">
                     <td class="py-2 font-semibold">${spec.label}</td>
                     <td class="py-2">${spec.value}</td>
                 </tr>
