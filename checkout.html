@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - EcoWaste Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow border-b-4 border-green-600">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-green-700">🌍 EcoWaste Store</a>
+            <div class="flex gap-4">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Products</a>
+                <a href="cart.html" class="relative">
+                    <span class="text-gray-700 hover:text-green-600">🛒</span>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-green-800 mb-8">Checkout</h2>
+
+        <!-- Progress Indicator -->
+        <div class="flex justify-between items-center mb-12">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">✓</div>
+                <p class="ml-2 text-gray-700">Cart</p>
+            </div>
+            <div class="flex-1 h-1 bg-green-600 mx-4"></div>
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">●</div>
+                <p class="ml-2 text-gray-700">Shipping</p>
+            </div>
+            <div class="flex-1 h-1 bg-gray-300 mx-4"></div>
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-gray-300 text-gray-700 rounded-full flex items-center justify-center font-bold">●</div>
+                <p class="ml-2 text-gray-700">Payment</p>
+            </div>
+        </div>
+
+        <!-- Empty Cart Check -->
+        <div id="emptyCheckout" class="text-center py-16 hidden">
+            <p class="text-xl text-gray-600 mb-6">Your cart is empty</p>
+            <a href="index.html" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 inline-block">Continue Shopping</a>
+        </div>
+
+        <!-- Checkout Form -->
+        <div id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Checkout Details -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Shipping Information -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Shipping Information</h3>
+                    <form id="shippingForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">First Name *</label>
+                                <input type="text" id="firstName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Last Name *</label>
+                                <input type="text" id="lastName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Street Address *</label>
+                            <input type="text" id="address" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">City *</label>
+                                <input type="text" id="city" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Postal Code *</label>
+                                <input type="text" id="postalCode" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Country *</label>
+                            <select id="country" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                                <option value="">Select a country</option>
+                                <option value="USA">United States</option>
+                                <option value="CAN">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AUS">Australia</option>
+                                <option value="JPN">Japan</option>
+                                <option value="IND">Indonesia</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Shipping Method -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Shipping Method</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center p-4 border-2 border-green-600 rounded-lg cursor-pointer">
+                            <input type="radio" name="shipping" value="standard" checked class="w-4 h-4 text-green-600">
+                            <div class="ml-4">
+                                <p class="font-semibold text-gray-800">Standard Shipping</p>
+                                <p class="text-gray-600 text-sm">5-10 business days</p>
+                            </div>
+                            <span class="ml-auto font-bold text-green-600">Free</span>
+                        </label>
+
+                        <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-green-400">
+                            <input type="radio" name="shipping" value="express" class="w-4 h-4 text-green-600">
+                            <div class="ml-4">
+                                <p class="font-semibold text-gray-800">Express Shipping</p>
+                                <p class="text-gray-600 text-sm">2-3 business days</p>
+                            </div>
+                            <span class="ml-auto font-bold text-green-600">+$15.00</span>
+                        </label>
+
+                        <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-green-400">
+                            <input type="radio" name="shipping" value="overnight" class="w-4 h-4 text-green-600">
+                            <div class="ml-4">
+                                <p class="font-semibold text-gray-800">Overnight Shipping</p>
+                                <p class="text-gray-600 text-sm">Next business day</p>
+                            </div>
+                            <span class="ml-auto font-bold text-green-600">+$30.00</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Billing Address -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Billing Address</h3>
+                    <label class="flex items-center mb-6">
+                        <input type="checkbox" id="sameAddress" checked class="w-4 h-4 text-green-600">
+                        <span class="ml-2 text-gray-700">Same as shipping address</span>
+                    </label>
+                    <div id="billingForm" class="hidden space-y-4">
+                        <input type="text" placeholder="Street Address" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="City" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            <input type="text" placeholder="Postal Code" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Payment Information</h3>
+                    <form id="paymentForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Card Number *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Cardholder Name *</label>
+                            <input type="text" id="cardName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Expiry Date *</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">CVV *</label>
+                                <input type="text" id="cardCVV" placeholder="123" maxlength="3" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Notes -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Order Notes</h3>
+                    <textarea id="orderNotes" placeholder="Add any special instructions for your order..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow p-6 h-fit sticky top-20">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6">Order Summary</h3>
+                    
+                    <!-- Order Items -->
+                    <div id="orderItems" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                    </div>
+
+                    <!-- Summary Totals -->
+                    <div class="border-t pt-4 space-y-3 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Subtotal:</span>
+                            <span id="summarySubtotal" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Shipping:</span>
+                            <span id="summaryShipping" class="font-semibold">Free</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tax (10%):</span>
+                            <span id="summaryTax" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="border-t pt-3 flex justify-between text-lg">
+                            <span class="font-bold text-green-800">Total:</span>
+                            <span id="summaryTotal" class="font-bold text-green-600">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Eco Badge -->
+                    <div class="bg-green-50 border-l-4 border-green-600 p-3 mb-6">
+                        <p class="text-sm text-green-800">🌱 <strong>Eco-Friendly Packaging</strong></p>
+                        <p class="text-xs text-gray-600 mt-1">Your order ships in carbon-neutral packaging</p>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <button onclick="placeOrder()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">
+                        Place Order
+                    </button>
+
+                    <!-- Continue Shopping -->
+                    <a href="cart.html" class="block text-center text-green-600 hover:text-green-700 font-semibold mt-4">← Back to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 EcoWaste Store. Committed to a sustainable future. ♻️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize checkout
+        function initializeCheckout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                document.getElementById('emptyCheckout').classList.remove('hidden');
+                document.getElementById('checkoutForm').classList.add('hidden');
+                return;
+            }
+
+            displayOrderSummary(cart);
+            updateCartCount();
+            setupEventListeners();
+        }
+
+        function displayOrderSummary(cart) {
+            const orderItems = document.getElementById('orderItems');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            orderItems.innerHTML = '';
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex justify-between text-sm border-b pb-2';
+                itemElement.innerHTML = `
+                    <div>
+                        <p class="text-gray-800">${item.name}</p>
+                        <p class="text-gray-500">x${item.quantity}</p>
+                    </div>
+                    <p class="font-semibold">$${itemTotal.toFixed(2)}</p>
+                `;
+                orderItems.appendChild(itemElement);
+            });
+
+            updateOrderTotals(subtotal);
+        }
+
+        function updateOrderTotals(subtotal) {
+            const shippingMethod = document.querySelector('input[name="shipping"]:checked').value;
+            let shippingCost = 0;
+
+            if (shippingMethod === 'express') {
+                shippingCost = 15;
+            } else if (shippingMethod === 'overnight') {
+                shippingCost = 30;
+            }
+
+            const tax = subtotal * 0.1;
+            const total = subtotal + shippingCost + tax;
+
+            document.getElementById('summarySubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summaryShipping').textContent = shippingCost > 0 ? `$${shippingCost.toFixed(2)}` : 'Free';
+            document.getElementById('summaryTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function setupEventListeners() {
+            // Shipping method change
+            document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    updateOrderTotals(subtotal);
+                });
+            });
+
+            // Same address checkbox
+            document.getElementById('sameAddress').addEventListener('change', (e) => {
+                document.getElementById('billingForm').classList.toggle('hidden', e.target.checked);
+            });
+
+            // Card number formatting
+            document.getElementById('cardNumber').addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim();
+            });
+
+            // Expiry date formatting
+            document.getElementById('cardExpiry').addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1/$2').substring(0, 5);
+            });
+
+            // CVV only numbers
+            document.getElementById('cardCVV').addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3);
+            });
+        }
+
+        function validateForm() {
+            const requiredFields = [
+                'firstName', 'lastName', 'email', 'phone', 'address', 
+                'city', 'postalCode', 'country', 'cardNumber', 'cardName', 'cardExpiry', 'cardCVV'
+            ];
+
+            for (let field of requiredFields) {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    alert(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()} field`);
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function placeOrder() {
+            if (!validateForm()) {
+                return;
+            }
+
+            // Collect order data
+            const orderData = {
+                shipping: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    postalCode: document.getElementById('postalCode').value,
+                    country: document.getElementById('country').value
+                },
+                shippingMethod: document.querySelector('input[name="shipping"]:checked').value,
+                orderNotes: document.getElementById('orderNotes').value,
+                cart: JSON.parse(localStorage.getItem('cart')) || [],
+                orderDate: new Date().toISOString()
+            };
+
+            // Save order to localStorage
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(orderData);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Clear cart
+            localStorage.removeItem('cart');
+
+            // Show success message and redirect
+            alert('✅ Order placed successfully!\n\nThank you for your eco-friendly purchase!');
+            window.location.href = 'order-confirmation.html?order=' + (orders.length - 1);
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (count > 0) {
+                cartCount.textContent = count;
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initializeCheckout);
+    </script>
+</body>
+</html>

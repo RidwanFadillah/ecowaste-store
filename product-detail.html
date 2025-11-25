@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - EcoWaste Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow border-b-4 border-green-600">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-green-700">🌍 EcoWaste Store</a>
+            <div class="flex gap-4">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Products</a>
+                <a href="cart.html" class="relative">
+                    <span class="text-gray-700 hover:text-green-600">🛒</span>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <a href="index.html" class="text-green-600 hover:text-green-800 font-semibold mb-6 inline-block">← Back to Products</a>
+        
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Product Image -->
+                <div class="flex items-center justify-center">
+                    <img id="productImage" src="" alt="Product" class="w-full max-w-md h-auto rounded-lg shadow">
+                </div>
+
+                <!-- Product Info -->
+                <div>
+                    <h1 id="productName" class="text-4xl font-bold text-green-800 mb-4"></h1>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="flex text-yellow-400">
+                            <span>★★★★★</span>
+                        </div>
+                        <p class="text-gray-600">(24 reviews)</p>
+                    </div>
+
+                    <div class="text-3xl font-bold text-green-600 mb-6">
+                        $<span id="productPrice"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Description</h3>
+                        <p id="productDescription" class="text-gray-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-green-50 rounded-lg border-l-4 border-green-600">
+                        <h3 class="text-lg font-semibold text-green-800 mb-2">🌱 Eco-Friendly Benefits</h3>
+                        <ul id="ecoBenefits" class="space-y-2 text-gray-700">
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Product Specifications</h3>
+                        <table class="w-full text-gray-600">
+                            <tbody id="specifications">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-6">
+                        <label class="text-gray-700 font-semibold">Quantity:</label>
+                        <div class="flex items-center border rounded-lg">
+                            <button onclick="decreaseQuantity()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">-</button>
+                            <input type="number" id="quantity" value="1" min="1" class="w-16 text-center border-l border-r py-2" readonly>
+                            <button onclick="increaseQuantity()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="addToCartFromDetail()" class="flex-1 bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                            🛒 Add to Cart
+                        </button>
+                        <button onclick="addToWishlist()" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                            ❤️ Add to Wishlist
+                        </button>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-gray-50 rounded-lg space-y-3 text-sm text-gray-600">
+                        <p>✅ Free shipping on orders over $50</p>
+                        <p>✅ 30-day money-back guarantee</p>
+                        <p>✅ Carbon-neutral packaging</p>
+                        <p>✅ Sustainably sourced materials</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info Tabs -->
+            <div class="mt-12 border-t pt-8">
+                <div class="flex gap-4 border-b mb-6">
+                    <button onclick="showTab('details')" class="px-4 py-2 border-b-2 border-green-600 text-green-600 font-semibold">Details</button>
+                    <button onclick="showTab('shipping')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 hover:text-green-600">Shipping & Returns</button>
+                    <button onclick="showTab('reviews')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 hover:text-green-600">Reviews</button>
+                </div>
+
+                <div id="detailsTab" class="tab-content">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Product Care</h3>
+                    <ul id="careInstructions" class="space-y-2 text-gray-600">
+                    </ul>
+                </div>
+
+                <div id="shippingTab" class="tab-content hidden">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Shipping Information</h3>
+                    <p class="text-gray-600 mb-4">We ship worldwide with eco-friendly packaging. Delivery typically takes 5-10 business days.</p>
+                    <h4 class="font-semibold text-gray-800 mb-2">Return Policy</h4>
+                    <p class="text-gray-600">If you're not completely satisfied, return your item within 30 days for a full refund. We'll even cover return shipping on defective items.</p>
+                </div>
+
+                <div id="reviewsTab" class="tab-content hidden">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Customer Reviews</h3>
+                    <div class="space-y-4">
+                        <div class="border rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-yellow-400">★★★★★</span>
+                                <span class="font-semibold text-gray-800">Sarah M.</span>
+                            </div>
+                            <p class="text-gray-600">"Great quality product! Very eco-friendly and arrived in perfect condition."</p>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-yellow-400">★★★★☆</span>
+                                <span class="font-semibold text-gray-800">John D.</span>
+                            </div>
+                            <p class="text-gray-600">"Excellent sustainable alternative. Highly recommend this store!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 EcoWaste Store. Committed to a sustainable future. ♻️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product database
+        const products = {
+            'bamboo-utensils': {
+                name: '♻️ Bamboo Utensils',
+                price: 29.99,
+                image: 'assets/Bamboo Utensils.jpg',
+                description: 'Our premium bamboo utensil set includes a fork, spoon, knife, and chopsticks. Made from sustainable bamboo, these utensils are perfect for eco-conscious travelers and everyday use. Naturally antimicrobial and durable, they will last for years while reducing plastic waste.',
+                ecoBenefits: [
+                    'Made from 100% sustainable bamboo',
+                    'Fully biodegradable and compostable',
+                    'Reduces single-use plastic waste',
+                    'Naturally antimicrobial properties',
+                    'Supports sustainable forestry practices'
+                ],
+                specifications: [
+                    { label: 'Material', value: 'Sustainable Bamboo' },
+                    { label: 'Set Contents', value: 'Fork, Spoon, Knife, Chopsticks' },
+                    { label: 'Weight', value: '45g' },
+                    { label: 'Dimensions', value: '19cm x 2cm x 1.5cm' },
+                    { label: 'Certification', value: 'FSC Certified' }
+                ],
+                careInstructions: [
+                    '• Hand wash with warm soapy water',
+                    '• Do not put in dishwasher',
+                    '• Air dry naturally',
+                    '• Oil occasionally to maintain finish',
+                    '• Store in a dry place'
+                ]
+            },
+            'organic-cotton-bag': {
+                name: '🌾 Organic Cotton Bag',
+                price: 39.99,
+                image: 'assets/Organic Cotton Bag.jpg',
+                description: 'This spacious organic cotton bag is the perfect replacement for single-use plastic bags. Made from 100% organic cotton, it\'s durable enough for grocery shopping, travel, or everyday use. Features comfortable handles and reinforced stitching for long-lasting reliability.',
+                ecoBenefits: [
+                    '100% certified organic cotton',
+                    'GOTS certified production',
+                    'Durable and reusable for years',
+                    'Reduces plastic bag consumption',
+                    'Biodegradable at end of life',
+                    'Supports organic farming practices'
+                ],
+                specifications: [
+                    { label: 'Material', value: '100% Organic Cotton' },
+                    { label: 'Capacity', value: '20 liters' },
+                    { label: 'Dimensions', value: '40cm x 35cm x 10cm' },
+                    { label: 'Weight Capacity', value: '15kg' },
+                    { label: 'Certification', value: 'GOTS, OEKO-TEX' }
+                ],
+                careInstructions: [
+                    '• Machine wash cold water (30°C)',
+                    '• Use mild detergent',
+                    '• Do not bleach',
+                    '• Air dry or tumble dry low',
+                    '• Iron if needed on low heat'
+                ]
+            },
+            'recycled-water-bottle': {
+                name: '🚴 Recycled Water Bottle',
+                price: 49.99,
+                image: 'assets/Recycled Water Bottle.jpg',
+                description: 'Stay hydrated while helping the planet! This water bottle is crafted from 100% recycled plastic, diverting waste from landfills. Its durable design keeps beverages at the right temperature, while the eco-friendly materials make it the perfect sustainable choice for daily hydration.',
+                ecoBenefits: [
+                    'Made from 100% recycled plastic',
+                    'Reduces demand for virgin plastics',
+                    'BPA and phthalate free',
+                    'Prevents plastic waste from landfills',
+                    'Fully recyclable at end of life',
+                    'Reduces carbon footprint vs. new plastic'
+                ],
+                specifications: [
+                    { label: 'Material', value: '100% Recycled Plastic' },
+                    { label: 'Capacity', value: '750ml' },
+                    { label: 'Insulation', value: 'Double-wall vacuum' },
+                    { label: 'Temperature Range', value: '1°C to 60°C' },
+                    { label: 'Certification', value: 'BPA-free, FDA approved' }
+                ],
+                careInstructions: [
+                    '• Hand wash or top rack dishwasher safe',
+                    '• Do not microwave',
+                    '• Avoid extreme temperature changes',
+                    '• Do not put in freezer',
+                    '• Clean regularly to prevent bacteria'
+                ]
+            },
+            'compostable-straws': {
+                name: '🌿 Compostable Straws',
+                price: 59.99,
+                image: 'assets/Compostable Straws.jpg',
+                description: 'Say goodbye to plastic straws! Our pack of 100 compostable straws is made from sustainably sourced materials that break down naturally in composting conditions. Strong and durable enough for hot and cold beverages, these straws are the perfect eco-conscious alternative.',
+                ecoBenefits: [
+                    '100% industrially compostable',
+                    'Made from sustainable plant materials',
+                    'No microplastics or harmful chemicals',
+                    'Eliminates single-use plastic straws',
+                    'Breaks down in 90-180 days',
+                    'Supports ocean conservation'
+                ],
+                specifications: [
+                    { label: 'Material', value: 'Plant-based bioplastic' },
+                    { label: 'Quantity', value: '100 straws per pack' },
+                    { label: 'Length', value: '21cm' },
+                    { label: 'Diameter', value: '8mm' },
+                    { label: 'Certification', value: 'EN13432 Compostable' }
+                ],
+                careInstructions: [
+                    '• Use with hot or cold beverages',
+                    '• Hand wash if reusing',
+                    '• Dispose in compost bin after use',
+                    '• Do not put in regular recycling',
+                    '• Store in cool, dry place'
+                ]
+            }
+        };
+
+        let currentProductId = null;
+
+        // Get product ID from URL
+        function getProductId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // Load product details
+        function loadProductDetails() {
+            currentProductId = getProductId();
+            const product = products[currentProductId];
+
+            if (!product) {
+                document.body.innerHTML = '<p>Product not found</p>';
+                return;
+            }
+
+            // Set page title
+            document.title = `${product.name} - EcoWaste Store`;
+
+            // Populate product info
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productPrice').textContent = product.price.toFixed(2);
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productDescription').textContent = product.description;
+
+            // Populate eco benefits
+            const ecoBenefits = document.getElementById('ecoBenefits');
+            ecoBenefits.innerHTML = product.ecoBenefits.map(benefit => `<li>✓ ${benefit}</li>`).join('');
+
+            // Populate specifications
+            const specs = document.getElementById('specifications');
+            specs.innerHTML = product.specifications.map(spec => `
+                <tr class="border-b">
+                    <td class="py-2 font-semibold">${spec.label}</td>
+                    <td class="py-2">${spec.value}</td>
+                </tr>
+            `).join('');
+
+            // Populate care instructions
+            const careInstructions = document.getElementById('careInstructions');
+            careInstructions.innerHTML = product.careInstructions.map(instruction => `<li>${instruction}</li>`).join('');
+
+            updateCartCount();
+        }
+
+        // Quantity functions
+        function increaseQuantity() {
+            const qty = document.getElementById('quantity');
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const qty = document.getElementById('quantity');
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        // Add to cart
+        function addToCartFromDetail() {
+            const product = products[currentProductId];
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === product.name);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    description: product.description,
+                    quantity: quantity
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`✅ Added ${quantity} ${product.name} to cart!`);
+        }
+
+        // Add to wishlist
+        function addToWishlist() {
+            const product = products[currentProductId];
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            if (!wishlist.find(item => item.name === product.name)) {
+                wishlist.push({
+                    name: product.name,
+                    price: product.price,
+                    image: product.image
+                });
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                alert(`❤️ Added ${product.name} to wishlist!`);
+            } else {
+                alert('This item is already in your wishlist!');
+            }
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (count > 0) {
+                cartCount.textContent = count;
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+        }
+
+        // Load on page load
+        window.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>
